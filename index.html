@@ -873,12 +873,18 @@ h1,h2{font-family:var(--font-display);font-weight:500;letter-spacing:-.01em;line
 [data-theme="dark"] .logo-ar.auth-dark{display:block}
 [data-theme="dark"] .logo-ar.auth-light{display:none}
 </style><style data-gemini-1544-20261229>
-/* Hero eyebrow single line at 390; scrolled header fade at >=768. */
+/* P1-A/P1-B: hero eyebrow single line at 390; header
+   100% transparent always (locked, no backdrop/bar/fade);
+   >=768 anchors land flush scroll-margin 0 with section padding
+   clearance, so no prior-section control crosses behind wordmark. */
 .hero .kicker{font-size:10.5px;letter-spacing:.16em;white-space:nowrap}
+.site-header,body.scrolled .site-header{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 @media(min-width:768px){
  .hero .kicker{font-size:11px}
- body.scrolled .site-header{background:linear-gradient(to bottom,var(--surface) 0%,color-mix(in srgb,var(--surface) 82%,transparent) 62%,transparent 100%)}
+ html{scroll-padding-top:0}
+ .ppt-slide,.ax-screen,[data-slide]{scroll-margin-top:0}
 }
+@media(min-width:768px) and (max-width:1023px){#contact{min-height:100svh}}
 </style></head>
 <body class="on-hero" data-ax-tokens="v1" data-picture-stroke="v1" data-reviews-min7="v1">
 <header class="site-header"><a class="wordmark" href="#hero" aria-label="Aubrey Rose Events — back to home">Aubrey Rose Events</a>
@@ -1269,4 +1275,7 @@ $$('.reveal').forEach(el=>rio.observe(el));
 </script>
 
 <script data-preview-protection="v1">(function(){var FP="b85d286b9e74";document.documentElement.dataset.axFp=FP;function field(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')}function live(t){return t&&t.closest&&t.closest('a,button,input,textarea,select,[contenteditable]')}var toast,timer;function note(){if(!toast){toast=document.createElement('div');toast.className='ax-protect-toast';toast.setAttribute('role','status');toast.textContent='Preview design by Axney & Co — not licensed for use until payment.';document.body.appendChild(toast)}toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2200)}addEventListener('contextmenu',function(e){if(live(e.target))return;e.preventDefault();note()});addEventListener('selectstart',function(e){if(field(e.target))return;e.preventDefault()});addEventListener('dragstart',function(e){if(field(e.target))return;e.preventDefault()});addEventListener('copy',function(e){if(field(e.target))return;e.preventDefault();note()});addEventListener('cut',function(e){if(field(e.target))return;e.preventDefault()});addEventListener('keydown',function(e){if(field(e.target))return;var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;if(k==='f12'||(mod&&e.shiftKey&&'ijc'.indexOf(k)>-1)||(mod&&'us'.indexOf(k)>-1)){e.preventDefault();note()}else if(mod&&'cx'.indexOf(k)>-1){e.preventDefault();note()}});document.querySelectorAll('img').forEach(function(i){i.draggable=false})})();</script>
+<script>/* Anchor re-land >=768 after load/fonts: deep-link #book/#contact
+   must land flush, no prior control behind transparent header. */
+if(innerWidth>=768&&location.hash){const land=()=>{const t=document.querySelector(location.hash);if(t)t.scrollIntoView({behavior:'instant',block:'start'})};addEventListener('load',()=>{land();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(land)})}</script>
 </body></html>
